@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim Issa | Website Developer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background: #080c24;
+    overflow-x: hidden;
+}
+
+/* Animated colourful background */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        -45deg,
+        #0755ff,
+        #8a2be2,
+        #00c98d,
+        #ffad86,
+        #ff4fa3,
+        #ffd700
+    );
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 30, 0.68);
+    z-index: -1;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ffd700;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    margin-bottom: 15px;
+    background: linear-gradient(
+        90deg, #ffd700, #ff80c0, #80eaff, #9cffb2
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #eeeeee;
+}
+
+.buttons {
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 8px;
+    border-radius: 35px;
+    background: linear-gradient(90deg, #168cff, #a42cff, #ff4fa3);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 25px #8a2be277;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 0 35px #ff4fa3;
+}
+
+section {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 38px;
+    margin-bottom: 25px;
+    color: #ffd700;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 18px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.service-card {
+    padding: 35px 20px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(12px);
+    transition: .4s;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    background: rgba(255,255,255,.25);
+    box-shadow: 0 0 30px #80eaff55;
+}
+
+.service-card h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+.service-card p {
+    line-height: 1.7;
+}
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 40px 20px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.3);
+}
+
+.contact-box p {
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: rgba(0,0,0,.4);
+}
+
+footer span {
+    color: #ffd700;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 7px;
+        display: inline-block;
+        font-size: 14px;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="overlay"></div>
+
+<header>
+    <div class="logo">IBRAHIM ISSA</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+    <div class="hero-content">
+
+        <h1>IBRAHIM ISSA</h1>
+
+        <h2>Professional Website Developer</h2>
+
+        <p>
+            Welcome to my creative digital world!
+            I am Ibrahim Issa, a website developer
+            passionate about building beautiful,
+            modern and amazing websites.
+        </p>
+
+        <div class="buttons">
+            <a href="#services" class="btn">Explore My Services</a>
+
+            <a href="tel:08074481966" class="btn">
+                Contact Me
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <p>
+        My name is Ibrahim Issa.
+        I am a website developer who loves technology,
+        creativity and innovation.
+
+        I create beautiful digital experiences
+        using modern web technologies.
+        My goal is to help individuals and businesses
+        build a strong online presence.
+    </p>
+
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+
+    <h2 class="section-title">My Services</h2>
+
+    <div class="services">
+
+        <div class="service-card">
+            <h3>Website Design</h3>
+            <p>
+                Beautiful and modern website designs
+                for individuals and businesses.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Web Development</h3>
+            <p>
+                Building interactive websites
+                using HTML, CSS and JavaScript.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Business Websites</h3>
+            <p>
+                Professional websites to help
+                businesses grow online.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>Responsive Design</h3>
+            <p>
+                Websites that work beautifully
+                on phones, tablets and computers.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <h2 class="section-title">Let's Work Together</h2>
+
+    <div class="contact-box">
+
+        <h2>Contact Ibrahim Issa</h2>
+
+        <p>
+            Have a website project?
+            Let's turn your ideas into reality!
+        </p>
+
+        <p>
+            <strong>Phone:</strong> 08074481966
+        </p>
+
+        <a class="btn" href="tel:08074481966">
+            Call Me Now
+        </a>
+
+        <a class="btn"
+           href="https://wa.me/2348074481966"
+           target="_blank">
+            Chat on WhatsApp
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>
+        © <span id="year"></span>
+        <span>Ibrahim Issa</span> |
+        Website Developer
+    </p>
+</footer>
+
+<script>
+
+// Automatically update the year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// Welcome message
+console.log("Welcome to Ibrahim Issa Website!");
+
+</script>
+
+</body>
+</html>
